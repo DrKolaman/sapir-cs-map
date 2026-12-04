@@ -169,6 +169,7 @@ ul.clean { margin: 0; padding-inline-start: 18px } ul.clean li { margin: 2px 0 }
     <a href="#path">המסלול</a>
     <a href="#gaps">מה השתנה ב-2026 – פערים</a>
     <a href="#directions" id="dirTab">כיוונים לדיון</a>
+    <a href="#aidegree">הצעה ג · תואר חדש ב-AI</a>
   </nav>
 </header>
 
@@ -193,12 +194,47 @@ function route() {
   if (!D) return;
   let v = (location.hash || '#path').slice(1);
   if (v === 'ai' || v === 'questions') v = 'gaps';
-  if (!['path', 'gaps', 'directions'].includes(v)) v = 'path';
+  if (!['path', 'gaps', 'directions', 'aidegree'].includes(v)) v = 'path';
   
   document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
-  $('#app').innerHTML = { path: viewPath, gaps: viewStatus, directions: viewDirections }[v]();
+  $('#app').innerHTML = { path: viewPath, gaps: viewStatus, directions: viewDirections, aidegree: viewAIDegree }[v]();
   bind();
   window.scrollTo(0, 0);
+}
+
+/* ---------- proposal C: a new AI degree ---------- */
+function viewAIDegree() {
+  const row = (when, course, note) => `<tr><td>${when}</td><td><b>${course}</b></td><td>${note}</td></tr>`;
+  return `
+  <p class="lead">הצעה ג · טיוטה לדיון, לא החלטה. במקום מסלול בחירה בתוך מדעי המחשב, תואר ראשון חדש בבינה מלאכותית, שבו לומדים קורס מקצועי ב-AI בכל סמסטר, מהשנה הראשונה ועד פרויקט AI בשנה ג. במכללות אחרות כבר יש תוכניות כאלה, ולכן כדאי לבדוק אותה עכשיו.</p>
+  <h2 class="part">למה תואר ולא מסלול</h2>
+  <div class="card"><p>היום מסלול הבינה המלאכותית הוא 18 נ"ז בחירה, ובפועל הוא מתחיל רק בשנה ג. התואר עצמו נשאר מדעי המחשב עם כמה קורסי בחירה. בתואר נפרד ה-AI הוא השדרה של כל התוכנית, מהסמסטר הראשון.</p></div>
+  <h2 class="part">שדרת ה-AI, סמסטר אחרי סמסטר</h2>
+  <div class="card"><div class="tw"><table class="t"><tr><th>מתי</th><th>קורס AI</th><th>הערה</th></tr>
+    ${row('שנה א, סמסטר א', 'מבוא לבינה מלאכותית', 'היום קורס בחירה בשנה ג')}
+    ${row('שנה א, סמסטר ב', 'ארכיטקטורת סוכנים', 'מודל, כלים, זיכרון ותכנון. נשען על הקורס הקיים "מערכות בינה מלאכותית: ארכיטקטורה והנדסה"')}
+    ${row('שנה ב, סמסטר א', 'פיתוח סוכנים', 'קורס תכנות מעשי, במקום מבוא לתכנות מונחה עצמים. עקרונות מונחה עצמים נלמדים דרך הסוכנים')}
+    ${row('שנה ב, סמסטר ב', 'הנדסת מערכות סוכנים', 'מערכות מרובות סוכנים, בדיקות, הערכה, אמינות ואבטחה')}
+    ${row('שנה ג', 'קורסי התמחות ופרויקט AI', 'הפצת סוכנים וסוכנים בענן, למידה חישובית, ראייה ממוחשבת, AI יוצרת. פרויקט הגמר הוא פרויקט AI')}
+  </table></div></div>
+  <h2 class="part">מה משותף עם מדעי המחשב</h2>
+  <div class="card"><p>כדי שהבוגר יוכל להמשיך לתואר שני, היסודות נשארים: מתמטיקה (אלגברה, חדו"א, הסתברות וסטטיסטיקה, דיסקרטית), מבוא למדעי המחשב, מבני נתונים ואלגוריתמים. שנה א יכולה להיות כמעט זהה בשני התארים, עם קורס ה-AI כהבדל העיקרי, כך שסטודנט יוכל לעבור ביניהם בסוף השנה.</p></div>
+  <h2 class="part">היום, מסלול AI ותואר חדש</h2>
+  <div class="card"><div class="tw"><table class="t cmp"><tr><th></th><th>היום: מסלול בתוך מדעי המחשב</th><th>הצעה ג: תואר חדש</th></tr>
+    <tr><td>מתי מתחילים AI</td><td>בפועל שנה ג</td><td>שנה א, סמסטר א</td></tr>
+    <tr><td>היקף ה-AI</td><td>18 נ"ז בחירה</td><td>קורס בכל סמסטר ופרויקט AI, כחלק מהחובה</td></tr>
+    <tr><td>תכנות בשנים א-ב</td><td>מבוא לתכנות מונחה עצמים</td><td>פיתוח סוכנים, שמלמד גם תכנות מונחה עצמים</td></tr>
+    <tr><td>אישורים</td><td>קיים</td><td>תואר חדש צריך אישור של המל"ג</td></tr>
+  </table></div></div>
+  <h2 class="part">שאלות פתוחות</h2>
+  <div class="card"><ol>
+    <li><b>אישור.</b> תואר חדש דורש אישור של המל"ג. כמה זמן זה לוקח, ומה אפשר להתחיל בינתיים כמסלול?</li>
+    <li><b>עומס בשנה א.</b> הסמסטרים בשנה א כבר מלאים (16 עד 19 נ"ז). מה יוצא כדי לפנות מקום לקורס ה-AI?</li>
+    <li><b>דרישות קדם.</b> מה סטודנט צריך לדעת כדי ללמוד מבוא ל-AI בסמסטר הראשון, לפני הסתברות ולפני תכנות מונחה עצמים?</li>
+    <li><b>תכנות מונחה עצמים.</b> אם פיתוח סוכנים מחליף אותו, איך שומרים על הבסיס הזה לקורסים שבאים אחריו?</li>
+    <li><b>מרצים וסילבוסים.</b> מי מלמד את ארבעת הקורסים החדשים, ואילו סילבוסים ממוסדות אחרים אפשר לאמץ.</li>
+  </ol></div>
+  <p class="small muted">מבוסס על הערות של עמית מהסגל שמרכז את הנושא במוסדות אחרים. היקף הנ"ז של הקורסים החדשים עוד לא נקבע. <a href="https://drkolaman.github.io/sapir-cs-map/ai-track.html" target="_blank" rel="noopener">גרסה להדפסה</a></p>`;
 }
 
 /* ---------- the degree map ---------- */
@@ -535,16 +571,7 @@ function viewDirections() {
     <tr><td><a href="#gaps">4. עומס ומבנה השבוע</a></td><td>כללי שיבוץ: עד שני קורסים ביום, בלי חלונות ארוכים.</td><td>יסודות לאורך הסמסטר, ונושאים יישומיים בבלוקים של חודש שמסתיימים בהאקתון.</td></tr>
     <tr><td><a href="#gaps">5. המסלולים ובסיס התכנית</a></td><td>לפרסם את דרישות המסלולים באתר, ולבדוק כמה בחירה אמיתית נשארת בכל מסלול.</td><td>סילבוס מעודכן לכל קורס, עם תוצרי למידה ותפקיד ה-AI.</td></tr>
   </table></div></div>
-  <h2 class="part">הצעה נוספת: מסלול בינה מלאכותית עם קורס AI בכל סמסטר</h2>
-  <div class="card"><p>היום מסלול ה-AI מתחיל בפועל רק בשנה ג, כקורסי בחירה. ההצעה: קורס מקצועי ב-AI בכל סמסטר, מהשנה הראשונה ועד פרויקט AI בשנה ג. טיוטה ראשונית להערות, לא החלטה.</p>
-  <div class="tw"><table class="t"><tr><th>מתי</th><th>קורס</th></tr>
-    <tr><td>שנה א, סמסטר א</td><td>מבוא לבינה מלאכותית (היום בחירה בשנה ג)</td></tr>
-    <tr><td>שנה א, סמסטר ב</td><td>ארכיטקטורת סוכנים</td></tr>
-    <tr><td>שנה ב, סמסטר א</td><td>פיתוח סוכנים, במקום מבוא לתכנות מונחה עצמים</td></tr>
-    <tr><td>שנה ב, סמסטר ב</td><td>הנדסת מערכות סוכנים</td></tr>
-    <tr><td>שנה ג</td><td>הפצת סוכנים וסוכנים בענן, למידה חישובית, ראייה ממוחשבת, AI יוצרת, ופרויקט AI</td></tr>
-  </table></div>
-  <p class="small" style="margin-top:8px">אותן כ-18 נ"ז של המסלול, מוקדמות יותר, כך שהסך נשאר 120. שאלות פתוחות: עומס בשנה א, דרישות קדם, מה קורה לתכנות מונחה עצמים, האם לכל הסטודנטים או רק למסלול, ומי מלמד. <a href="https://drkolaman.github.io/sapir-cs-map/ai-track.html" target="_blank" rel="noopener">לטיוטה המלאה</a></p></div>
+  <div class="card"><p><b>הצעה ג:</b> תואר חדש בבינה מלאכותית, עם קורס AI בכל סמסטר. <a href="#aidegree">ללשונית הצעה ג ›</a></p></div>
   <h2 class="part">על מה זה נשען</h2>
   <div class="cards">
   <div class="card"><h3>על מה הכיוונים נשענים: מחקר</h3><p>כל אחד מהרכיבים בכיוונים האלה נבדק במחקר, והתוצאות ברורות:</p><ul class="clean small" style="margin-top:6px"><li><b>למידה פעילה במקום הרצאה:</b> מטא-אנליזה של 225 מחקרים בקורסי מדעים, הנדסה ומתמטיקה – שיעור הכישלון ירד מ-34% ל-22%, והציונים עלו בכחצי סטיית תקן. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4060654/" target="_blank" rel="noopener">Freeman ועמיתיו, PNAS 2014</a></li><li><b>למידה מבוססת פרויקטים ובעיות:</b> זכירה טובה יותר לטווח ארוך ופיתוח מיומנויות, על פני שמונה מטא-אנליזות (רובן ברפואה). <a href="https://docs.lib.purdue.edu/ijpbl/vol3/iss1/4/" target="_blank" rel="noopener">Strobel ו-van Barneveld 2009</a></li><li><b>ריווח ושזירה:</b> חומר שחוזרים אליו במרווחים ובתרגול מעורב נזכר הרבה יותר זמן. <a href="https://doi.org/10.1037/0033-2909.132.3.354" target="_blank" rel="noopener">Cepeda ועמיתיו 2006</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/31556629/" target="_blank" rel="noopener">Brunmair ו-Richter 2019</a></li><li><b>בלוקים:</b> אחרי המעבר לבלוקים עלה שיעור המעבר בשנה א מ-74% ל-87% תוך שנתיים, בעיקר אצל סטודנטים מרקע חלש. <a href="https://www.vu.edu.au/mitchell-institute/tertiary-education/inside-the-black-box-of-the-vu-block-model" target="_blank" rel="noopener">Victoria University</a></li></ul><p style="margin-top:8px">מה שעוד לא נבדק הוא השילוב של כל הרכיבים בתכנית אחת. לכן מוצע פיילוט בשנתון אחד, שימדוד את זה אצלנו.</p></div>
