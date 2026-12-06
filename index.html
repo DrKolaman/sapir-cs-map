@@ -256,7 +256,7 @@ function viewAIDegree() {
   <h2 class="part">שאלות פתוחות</h2>
   <div class="card"><ol>
     <li><b>אישור.</b> תואר חדש דורש אישור של המל"ג. כמה זמן זה לוקח, ומה אפשר להתחיל בינתיים כמסלול?</li>
-    <li><b>עומס בשנה א.</b> הסמסטרים בשנה א כבר מלאים (16 עד 19 נ"ז). מה יוצא כדי לפנות מקום לקורס ה-AI?</li>
+    <li><b>עומס בשנה א.</b> הסמסטרים בשנה א כבר מלאים: 20 נ"ז בסמסטר א (כולל AI בתעשייה) ו-19 בסמסטר ב. לפי כלל האצבע (שעה בכיתה ועוד שעתיים עבודה עצמית לכל נ"ז) זה כבר כ-60 שעות בשבוע. מה יוצא כדי לפנות מקום לקורס ה-AI?</li>
     <li><b>דרישות קדם.</b> מה סטודנט צריך לדעת כדי ללמוד מבוא ל-AI בסמסטר הראשון, לפני הסתברות ולפני תכנות מונחה עצמים?</li>
     <li><b>תכנות מונחה עצמים.</b> אם פיתוח סוכנים מחליף אותו, איך שומרים על הבסיס הזה לקורסים שבאים אחריו?</li>
     <li><b>מרצים וסילבוסים.</b> מי מלמד את ארבעת הקורסים החדשים, ואילו סילבוסים ממוסדות אחרים אפשר לאמץ.</li>
@@ -328,7 +328,9 @@ function mapHTML(state) {
     const nEl = state === 'B' ? ({ y3a: 2, y3b: 3 }[s.key] || 0) : (s.electives || 0);
     if (nEl) { if (track === 'pm') tiles += `<button class="tile slot" data-pmslot>בתכנית ניהול מוצר: קורסי התמחות ›</button>`; else tiles += electivesFor(s.key, nEl).tiles; }
     if (state === 'B' && track !== 'general' && track !== 'pm' && !nEl) {}
-    return `<div class="sem"><div class="semhead"><b>${SEMN[s.key]}</b><span>${nz} נ"ז</span></div>${bm ? '<div class="blknote">יום אחד יסודות לאורך הסמסטר; ביומיים האחרים בלוק אחרי בלוק, ובסוף כל בלוק האקתון</div>' : ''}${tiles}<button class="weekBtn" data-week="${s.key}">השבוע של הסטודנט ›</button></div>`;
+    const ldNz = nz + (state !== 'B' && s.key === 'y1a' && track !== 'pm' ? 4 : 0);
+    const ld = `<span class="load" title="הערכה לפי כלל אצבע: לכל נ&quot;ז שעה בכיתה ועוד שעתיים עבודה עצמית בשבוע">≈ ${ldNz * 3} ש' בשבוע*</span>`;
+    return `<div class="sem"><div class="semhead"><b>${SEMN[s.key]}</b><span>${ldNz} נ"ז · ${ld}</span></div>${bm ? '<div class="blknote">יום אחד יסודות לאורך הסמסטר; ביומיים האחרים בלוק אחרי בלוק, ובסוף כל בלוק האקתון</div>' : ''}${tiles}<button class="weekBtn" data-week="${s.key}">השבוע של הסטודנט ›</button></div>`;
   }).join('') + `</div>`;
 }
 function legendHTML(state) {
@@ -342,6 +344,7 @@ function viewPath() {
     <div class="chips" role="group" aria-label="מסלול">${chips.map(([k, l]) => `<button class="chip" data-track="${k}" aria-pressed="${track === k}">${l}</button>`).join('')}</div>
     <p class="trackNote small">${trackNote()}</p>
     ${mapHTML('today')}
+    <p class="small muted">* עומס שבועי משוער לפי כלל אצבע מקובל בארה"ב: על כל נ"ז, שעה בכיתה ועוד שעתיים עבודה עצמית בשבוע. זו הערכה ראשונית בלבד, ולכן כאופציה לדיון ולא כמסקנה. בקרוב יגיעו נתונים אמיתיים מסקר מרצים וסטודנטים: כמה שעות עבודה עצמית בשבוע נדרשות בכל קורס כדי להגיע לציון 70–80.</p>
     ${track === 'pm' ? pmHTML() : ''}
     <div><h3>נקודות הזכות בחובה, לפי תחום</h3>${legendHTML('today')}<p class="small muted">באדום: תחום שאין בו אף קורס חובה. אבטחת מידע נמצאת בבחירה בלבד, ולכן אינה בסכום של "הנדסת תוכנה ואבטחה".</p></div>
   </section>`;
